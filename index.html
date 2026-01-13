@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wohnungsgesuch: Neuer Ankerplatz gesucht</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- GRUNDLAGEN --- */
+        :root {
+            --primary-color: #2E74B5; /* Maritimes Blau */
+            --secondary-color: #595959; /* Grau */
+            --dark-bg: #2b3a42; /* Dunkles Blau-Grau */
+            --accent-color: #9CD3DE; /* Eisblau */
+            --bg-color: #f8f9fa; /* Helles Hintergrund-Grau */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--secondary-color);
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            overflow-x: hidden; /* Wichtig für die Animation */
+        }
+
+        h1, h2, h3, h4 { margin-top: 0; font-weight: 700; color: var(--primary-color); }
+        h1 { color: var(--white); }
+        p { margin-bottom: 1.5em; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 10px; position: relative; z-index: 10; }
+        header {
+            position: relative;
+            background-color: var(--primary-color);
+            background-image: radial-gradient(circle at center top, #3a85c9, var(--primary-color));
+            color: var(--white);
+            padding: 40px 0 100px; 
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Das riesige Anker-Wasserzeichen */
+        header::before {
+            content: '\f13d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 35rem;
+            color: rgba(255,255,255,0.04);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- WELLEN ANIMATION CSS --- */
+        .waves-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 15vh; /* Höhe des Wellenbereichs */
+            margin-bottom: -1px; /* Fix für kleine Lücke auf manchen Screens */
+            z-index: 5;
+        }
+
+        .parallax > use {
+            /* Startet die Animation */
+            animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+
+        /* Die verschiedenen Wellen-Schichten */
+        .parallax > use:nth-child(1) {
+            animation-delay: -2s;
+            animation-duration: 7s;
+            fill: rgba(255,255,255,0.7); /* Hellste, schnellste Welle */
+        }
+        .parallax > use:nth-child(2) {
+            animation-delay: -3s;
+            animation-duration: 10s;
+            fill: rgba(255,255,255,0.5);
+        }
+        .parallax > use:nth-child(3) {
+            animation-delay: -4s;
+            animation-duration: 13s;
+            fill: rgba(255,255,255,0.3);
+        }
+        .parallax > use:nth-child(4) {
+            animation-delay: -5s;
+            animation-duration: 20s;
+            fill: #ffffff; /* Die hinterste Welle ist solid weiß für den Übergang */
+        }
+
+        /* Die Keyframes für die Bewegung */
+        @keyframes move-forever {
+            0% {
+                transform: translate3d(-90px,0,0);
+            }
+            100% {
+                transform: translate3d(85px,0,0);
+            }
+        }
+
+        /* Mobile Anpassung für Wellen */
+        @media (max-width: 768px) {
+            .waves-container { height: 10vh; }
+            header { padding-bottom: 150px; }
+        }
+
+        /* --- REST DES DESIGNS (Profile, Badges etc.) --- */
+        .profile-img {
+            width: 180px; height: 180px; border-radius: 50%; object-fit: cover; object-position: top center;
+            border: 4px solid rgba(255,255,255,0.5); margin-bottom: 25px;
+            filter: contrast(1.1) saturate(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        header h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        header p.subtitle { font-size: 1.35rem; opacity: 0.95; font-weight: 300; max-width: 700px; margin: 0 auto; }
+        .header-badges { margin-top: 35px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .badge {
+            background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 22px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; backdrop-filter: blur(4px);
+        }
+
+        /* --- SECTIONS ALLGEMEIN --- */
+        section { padding: 80px 0; background: var(--white); }
+        section:nth-child(even) { background-color: var(--bg-color); }
+        section h2 { text-align: center; font-size: 2.2rem; margin-bottom: 60px; position: relative; color: var(--secondary-color); }
+        section h2::after { content: ''; display: block; width: 50px; height: 4px; background: var(--primary-color); margin: 15px auto 0; border-radius: 2px; }
+
+        /* --- ÜBER MICH & BILDER --- */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-text { font-size: 1.15rem; }
+        .about-image-container { border-radius: 8px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .about-image-container img { width: 100%; height: auto; display: block; filter: sepia(0.3) hue-rotate(170deg) brightness(1.1) contrast(1.1); }
+
+        /* --- FAKTEN KARTEN --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .feature-card {
+            background-color: var(--white); border: 1px solid #e0e0e0; padding: 40px 25px; 
+            border-radius: 8px; text-align: center; transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--primary-color); box-shadow: 0 10px 20px rgba(46, 116, 181, 0.1); }
+        .feature-card i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 25px; }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 15px; color: var(--secondary-color); font-weight: 700; }
+        .feature-card p { font-size: 0.95rem; color: #666; margin-bottom: 0; }
+
+        /* --- SUCHPROFIL SEKTION --- */
+        .search-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--white); border: 1px solid #e0e0e0; border-radius: 8px; padding: 40px; }
+        .search-column h3 { border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; margin-bottom: 20px; font-size: 1.3rem; color: var(--secondary-color); }
+        .search-list li { margin-bottom: 12px; display: flex; align-items: center; font-size: 1.05rem; }
+        .search-list li i { color: var(--primary-color); margin-right: 12px; width: 20px; text-align: center; }
+        .info-tag { font-weight: 600; color: var(--primary-color); margin-right: 5px; }
+
+        /* --- KONTAKT (DUNKEL) --- */
+        .contact-section { background-color: var(--dark-bg); color: var(--white); text-align: center; }
+        .contact-section h2 { color: var(--white); }
+        .contact-section h2::after { background: var(--accent-color); }
+        .contact-section p { color: #d0d0d0; } 
+        .cta-buttons { display: flex; justify-content: center; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; padding: 15px 35px; border-radius: 50px; font-weight: 600; transition: all 0.2s; border: 2px solid transparent; font-size: 1rem; cursor: pointer; }
+        .btn-primary { background-color: var(--white); color: var(--dark-bg); }
+        .btn-primary:hover { background-color: var(--accent-color); }
+        .btn-outline { background-color: transparent; color: var(--white); border-color: var(--white); }
+        .btn-outline:hover { background-color: rgba(255,255,255,0.1); }
+
+        /* --- FOOTER --- */
+        footer { background: #1a2429; color: #777; text-align: center; padding: 40px 0; font-size: 0.85rem; }
+        footer strong { color: #ccc; }
+
+        @media (max-width: 768px) {
+            .grid-2, .search-grid { grid-template-columns: 1fr; }
+            .about-image-container { order: -1; margin-bottom: 30px; }
+            header h1 { font-size: 2.2rem; }
+            .btn { width: 100%; justify-content: center; }
+            .search-grid { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="profile.png" alt="Thomas Leidinger" class="profile-img">
+            
+            <h1>Neuer Ankerplatz gesucht</h1>
+            <p class="subtitle">Software Engineer im öffentlichen Dienst & Vater sucht langfristigen Heimathafen in Hamburg</p>
+            
+            <div class="header-badges">
+                <span class="badge"><i class="fas fa-briefcase"></i> Festanstellung Stadt Hamburg</span>
+                <span class="badge"><i class="fas fa-search"></i> Langfristiges Mietverhältnis</span>
+                <span class="badge"><i class="fas fa-check-circle"></i> Nichtraucher & Ruhig</span>
+            </div>
+			<div class="header-badges">
+				<span class="badge"><i class="fas fa-home"></i> ab 2 Zimmer</span>
+				<span class="badge"><i class="fas fa-euro"></i> < 1.500&euro; Warmmiete</span>
+				<span class="badge"><i class="fas fa-location"></i> Altona, Neustadt, Winterhude</span>
+            </div>
+		</div>
+		
+        <div class="waves-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff" />
+                </g>
+            </svg>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2>Moin Hamburg!</h2>
+            <div class="grid-2">
+                <div class="about-text">
+                    <div class="about-text">
+                    <p>
+                        Nach 18 Jahren in der Hamburger Neustadt heißt es für mich: Leinen los für einen neuen Lebensabschnitt. Ich suche ab März meinen neuen Ankerplatz.
+                    </p>
+                    <p>
+                        Beruflich tausche ich die stürmische See der Startups gegen den sicheren Hafen: Nach 20 Jahren als Führungskraft (CTO) wechsele ich im Februar in eine unbefristete Festanstellung als <strong>IT-Manager bei der Freien und Hansestadt Hamburg</strong>.
+                    </p>
+                    <p>
+                        Privat schätze ich ruhiges Fahrwasser. Ich suche ein Zuhause für mich allein, in dem mich mein 10-jähriger Sohn am Wochenende besuchen kann. Ein gepflegtes Deck und gute Nachbarschaft sind mir wichtiger als Partys.
+                    </p>
+                </div>
+                </div>
+                <div class="about-image-container">
+                    <img src="iglu.jpg" alt="Symbol für ein neues Zuhause">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="facts">
+        <div class="container">
+            <h2>Ihr idealer Mieter</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Maximale Sicherheit</h3>
+                    <p>Gesichertes Einkommen durch Festanstellung im öffentlichen Dienst (TV-L 14) und solide Rücklagen.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Handwerkliches Geschick</h3>
+                    <p>Ich kümmere mich gerne selbstständig um kleine Reparaturen und pflege die Wohnung gewissenhaft.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-anchor"></i>
+                    <h3>Beständigkeit</h3>
+                    <p>Kein Job-Hopping, kein Mietnomadentum. Ich suche ein Zuhause, um langfristig Wurzeln zu schlagen.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Ruhig & Umgänglich</h3>
+                    <p>Nichtraucher. Keine Haustiere. Ein respektvolles Miteinander im Haus ist mir sehr wichtig.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="search-profile">
+        <div class="container">
+            <h2>Wonach ich suche</h2>
+            <div class="search-grid">
+                
+                <div class="search-column">
+                    <h3><i class="fas fa-map-marker-alt" style="color:var(--primary-color); margin-right:10px;"></i> Bevorzugte Lage</h3>
+                    <ul class="search-list">
+                        <li><i class="fas fa-check"></i> Neustadt & Zentrum</li>
+                        <li><i class="fas fa-check"></i> Eimsbüttel / Hoheluft</li>
+                        <li><i class="fas fa-check"></i> Eppendorf / Winterhude</li>
+                        <li><i class="fas fa-check"></i> Altona / Ottensen</li>
+                        <li><i class="fas fa-check"></i> St. Pauli / Schanze (ruhige Lagen)</li>
+						<li><i class="fas fa-check"></i> Rothenburgsort</li>
+						<li><i class="fas fa-check"></i> Hohenfelde</li>
+                    </ul>
+                </div>
+
+                <div class="search-column">
+                    <h3><i class="fas fa-info-circle" style="color:var(--primary-color); margin-right:10px;"></i> Eckdaten</h3>
+                    <ul class="search-list">
+                        <li><i class="fas fa-arrow-right"></i> <span class="info-tag">Größe:</span> ab ca. 50 m²</li>
+                        <li><i class="fas fa-arrow-right"></i> <span class="info-tag">Zimmer:</span> ab 2 Zimmer / 2,5 Zimmer ideal</li>
+                        <li><i class="fas fa-arrow-right"></i> <span class="info-tag">Warmmiete:</span> bis ca. 1.500 € (flexibel)</li>
+                        <li><i class="fas fa-arrow-right"></i> <span class="info-tag">Einzug:</span> ab 01.03. ideal 15.03.</li>
+					</ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Kontakt & Unterlagen</h2>
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <p>
+                    Transparenz schafft Vertrauen. Meine vollständige Bewerbungsmappe (inkl. SCHUFA-BonitätsCheck und Gehaltsnachweisen) halte ich digital oder ausgedruckt für Sie bereit.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="mailto:thomas@atventure.de" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> E-Mail schreiben
+                    </a>
+                    <a href="tel:+491791234567" class="btn btn-outline">
+                        <i class="fas fa-phone"></i> 0179 - 123 456 7
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>Impressum (Angaben gemäß § 5 TMG)</strong></p>
+            <p>
+                Thomas Leidinger<br>
+                Krayenkamp 10L, 20459 Hamburg<br>
+                Kontakt: thomas@atventure.de
+            </p>
+            <p style="margin-top:20px; font-size: 0.8rem;">
+                Diese Webseite dient ausschließlich privaten Zwecken zur Wohnungssuche.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
